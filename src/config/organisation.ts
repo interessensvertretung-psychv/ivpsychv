@@ -34,8 +34,8 @@ export const organisation = {
   /** Kontakt */
   kontakt: {
     email: 'kontakt@interessensvertretung-psychv.de',
-    /** Matrix/Element Space Link zur Community */
-    matrixSpace: 'https://matrix.to/#/#iv.psy.v:matrix.org',
+    /** Discord-Server-Einladungslink zur Community */
+    discordServer: 'https://discord.gg/WC7TFShY7m',
   },
 
   /**
@@ -123,7 +123,7 @@ export const menu: MenuItem[] = [
     pfad: '/mitmachen/',
     sichtbar: true,
     unterpunkte: [
-      { titel: 'Matrix/Element Space (Austausch)', pfad: '/mitmachen/#matrix' },
+      { titel: 'Discord-Server (Austausch)', pfad: '/mitmachen/#discord' },
     ],
   },
   { titel: 'Aktuelles', pfad: '/aktuelles/', sichtbar: true },

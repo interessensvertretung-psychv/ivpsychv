@@ -13,27 +13,19 @@ Persönliche Erfahrungen können unsere politische Arbeit bereichern. Du musst d
 
 ---
 
-<h2 id="matrix">Unser Austausch über Matrix/Element</h2>
+<h2 id="discord">Unser Austausch über Discord</h2>
 
-Wir organisieren uns und tauschen uns über **Matrix** (mit der App **Element**) aus. 
+Wir organisieren uns und tauschen uns über **Discord** aus. Discord ist eine Chat-Plattform mit Text- und Sprachkanälen, die du als App auf dem Smartphone und am Computer oder direkt im Webbrowser nutzen kannst.
 
-### Was ist Matrix/Element?
-Matrix ist ein dezentrales, offenes Kommunikationsnetzwerk – ähnlich wie E-Mail, aber modern wie ein Messenger (vergleichbar mit Signal, Discord oder Slack), bei dem kein einzelner Konzern die Datenhoheit besitzt. **Element** ist die am weitesten verbreitete App, um Matrix zu nutzen (für Smartphone, Desktop und direkt im Webbrowser).
-
-### Warum Matrix für unsere Initiative?
-- **Hoher Datenschutz:** Matrix ermöglicht private Chaträume und standardmäßige Ende-zu-Ende-Verschlüsselung aller Nachrichten.
-- **Anonymität gewahrt:** Du benötigst keine Telefonnummer zur Registrierung. Du kannst dir ein anonymes Pseudonym anlegen.
-- **Selbstbestimmter Austausch:** Wie gut der Austausch geschützt ist, hängt auch von den Einstellungen und dem verantwortungsvollen Umgang aller Beteiligten ab.
-
-### Direkt zum Space beitreten
-Klicke auf den folgenden Link, um direkt zu unserem Matrix-Space zu gelangen:
+### Direkt zum Server beitreten
+Klicke auf den folgenden Link, um direkt unserem Discord-Server beizutreten:
 
 <p>
-  <a class="btn btn--primary" href="https://matrix.to/#/#iv.psy.v:matrix.org" target="_blank" rel="noopener noreferrer">
-    👉 Direkt zum Matrix/Element Space beitreten
+  <a class="btn btn--primary" href="https://discord.gg/WC7TFShY7m" target="_blank" rel="noopener noreferrer">
+    👉 Direkt zum Discord-Server beitreten
   </a>
 </p>
 
-*Hinweis: Wenn du noch keinen Matrix-Account hast, kannst du dir über den Link in wenigen Schritten einen kostenlosen Account erstellen.*
+*Hinweis: Wenn du noch keinen Discord-Account hast, kannst du dir über den Link in wenigen Schritten einen kostenlosen Account erstellen.*
 
 Nach deiner Kontaktaufnahme erhältst du Informationen zum Beitritt und Unterstützung bei den ersten Schritten. Falls du Fragen hast, kannst du uns natürlich auch per E-Mail kontaktieren. 

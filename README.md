@@ -24,7 +24,7 @@ Die gebaute Website befindet sich anschließend im Ordner `dist/` und kann auf j
 ### 1. Allgemeine Einstellungen & Kontaktdaten
 Öffne `src/config/organisation.ts`:
 - **Name, E-Mail-Adresse**
-- **Matrix/Element Space Link**
+- **Discord-Einladungslink**
 - **Instagram-Link** (sobald vorhanden eintragen)
 - **Hosting** (`github-pages` oder `eigener-anbieter`)
 - **Impressum & Datenschutz-Angaben**

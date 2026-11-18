@@ -9,7 +9,7 @@ Die Interessensvertretung Psychosoziale Versorgung ist derzeit ein **freier Zusa
 
 ## Wie wir Entscheidungen treffen
 
-Die Kommunikation findet vorrangig über Matrix/Element und in Video-Meetings statt. Hier treffen wir gemeinsam und demokratisch die Entscheidungen, die die Initiative betreffen.
+Die Kommunikation findet vorrangig über Discord und in Video-Meetings statt. Hier treffen wir gemeinsam und demokratisch die Entscheidungen, die die Initiative betreffen.
 
 ## Ausblick
 
