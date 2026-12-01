@@ -80,7 +80,7 @@ export const organisation = {
    * angezeigt. Sobald der Account existiert, einfach URL eintragen.
    */
   social: {
-    instagram: '', // z. B. 'https://www.instagram.com/[accountname]/'
+    instagram: 'https://www.instagram.com/interessensvertretung.psychv/',
   },
 
   /** Zuständige Datenschutz-Aufsichtsbehörde (Bundesland des Sitzes) */

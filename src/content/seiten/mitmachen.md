@@ -7,7 +7,7 @@ kontaktbox_text: "Beachte bitte, dass du per E-Mail keine Angaben zu deiner Erkr
 
 Jede Person, die in der ein oder anderen Form auf psychosoziale Unterstützung angewiesen ist, kann mitwirken – entsprechend den eigenen Möglichkeiten, Interessen und Kapazitäten. Politische Vorkenntnisse sind nicht erforderlich. Wir möchten dir die Sorge nehmen, Erwartungen erfüllen zu müssen: Niemand wird in eine Rolle oder Schublade gedrängt. Du entscheidest selbst, welche Aufgaben zu dir passen und wie viel du übernehmen möchtest. Auch kleine und gelegentliche Beiträge zählen!
 
-Wer nicht in der Öffentlichkeit stehen möchte, muss das bei uns auch nicht. Du kannst im Hintergrund recherchieren, Ideen sammeln, Texte und Grafiken gestalten, Aktionen vorbereiten, organisatorische Aufgaben übernehmen oder unsere Anliegen weiterverbreiten. Auch unsere Social-Media-Arbeit auf Instagram, Facebook und anderen Plattformen bietet Möglichkeiten zur Mitarbeit.
+Wer nicht in der Öffentlichkeit stehen möchte, muss das bei uns auch nicht. Du kannst im Hintergrund recherchieren, Ideen sammeln, Texte und Grafiken gestalten, Aktionen vorbereiten, organisatorische Aufgaben übernehmen oder unsere Anliegen weiterverbreiten. Auch unsere Social-Media-Arbeit auf [Instagram](https://www.instagram.com/interessensvertretung.psychv/), Facebook und anderen Plattformen bietet Möglichkeiten zur Mitarbeit.
 
 Persönliche Erfahrungen können unsere politische Arbeit bereichern. Du musst dafür weder deinen Namen noch dein Gesicht öffentlich zeigen oder deine Diagnose und Lebensgeschichte öffentlich machen.
 

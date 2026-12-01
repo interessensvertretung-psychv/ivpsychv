@@ -25,7 +25,7 @@ Die gebaute Website befindet sich anschließend im Ordner `dist/` und kann auf j
 Öffne `src/config/organisation.ts`:
 - **Name, E-Mail-Adresse**
 - **Discord-Einladungslink**
-- **Instagram-Link** (sobald vorhanden eintragen)
+- **Instagram-Link**
 - **Hosting** (`github-pages` oder `eigener-anbieter`)
 - **Impressum & Datenschutz-Angaben**
 
