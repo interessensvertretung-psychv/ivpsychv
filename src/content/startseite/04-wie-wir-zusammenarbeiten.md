@@ -1,6 +1,6 @@
 ---
 titel: "Wie wir zusammenarbeiten"
-reihenfolge: 3
+reihenfolge: 4
 anker: "zusammenarbeit"
 link:
   text: "Hilfe in Krisen"

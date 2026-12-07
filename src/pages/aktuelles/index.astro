@@ -17,13 +17,16 @@ const beitraege = (await getCollection('aktuelles', (b) => !b.data.entwurf)).sor
       <ul class="news">
         {beitraege.map((b) => (
           <li>
-            <a class="news__item card" href={url(`/aktuelles/${b.id}/`)}>
+            <a class:list={['news__item', 'card', { 'news__item--bild': !!b.data.bild }]} href={url(`/aktuelles/${b.id}/`)}>
+              {b.data.bild && <img class="news__bild" src={url(b.data.bild)} alt="" loading="lazy" />}
+              <div class="news__inhalt">
               <time datetime={b.data.datum.toISOString()} class="news__date">
                 <Icon name="calendar" size={16} />
                 {datumDE(b.data.datum)}
               </time>
               <h2>{b.data.titel}</h2>
               <p>{b.data.zusammenfassung}</p>
+              </div>
             </a>
           </li>
         ))}
@@ -38,20 +41,43 @@ const beitraege = (await getCollection('aktuelles', (b) => !b.data.entwurf)).sor
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1rem;
+    gap: 0;
+  }
+  /* Meldungen liegen als ein durchgehendes grünes Band untereinander, getrennt durch feine Linien */
+  .news li + li .news__item {
+    border-top: 1px solid var(--linie);
   }
   .news__item {
     display: block;
     color: var(--text);
     text-decoration: none;
-    transition:
-      border-color 250ms var(--ease),
-      transform 250ms var(--ease);
   }
   .news__item:hover {
-    border-color: var(--linie-rose);
-    transform: translateY(-3px);
     color: var(--text);
+  }
+  .news__item:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .news__item--bild {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .news__bild {
+    width: 120px;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+  @media (max-width: 480px) {
+    .news__item--bild {
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+    .news__bild {
+      width: 84px;
+    }
   }
   .news__date {
     display: inline-flex;

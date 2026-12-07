@@ -117,7 +117,6 @@ export const menu: MenuItem[] = [
   { titel: 'Startseite', pfad: '/', sichtbar: true },
   { titel: 'Über uns', pfad: '/ueber-uns/', sichtbar: true },
   { titel: 'Unsere Ziele', pfad: '/ziele/', sichtbar: true },
-  { titel: 'Unsere Leitlinien', pfad: '/leitlinien/', sichtbar: true },
   {
     titel: 'Mitmachen',
     pfad: '/mitmachen/',

@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
-import { url, datumDE } from '../../lib/utils';
+import Icon from '../../components/Icon.astro';
+import { url, datumDE, zielAufloesen } from '../../lib/utils';
 
 export async function getStaticPaths() {
   const beitraege = await getCollection('aktuelles', (b) => !b.data.entwurf);
@@ -13,8 +14,47 @@ const { Content } = await render(beitrag);
 ---
 
 <PageLayout titel={beitrag.data.titel} beschreibung={beitrag.data.zusammenfassung} eyebrow={datumDE(beitrag.data.datum)} icon="calendar">
-  <div class="prose">
-    <Content />
-    <p><a href={url('/aktuelles/')}>← Alle Meldungen</a></p>
+  <div class:list={['meldung', { 'meldung--bild': !!beitrag.data.bild }]}>
+    {
+      beitrag.data.bild && (
+        <figure class="meldung__bild">
+          <img src={url(beitrag.data.bild)} alt={beitrag.data.bild_alt ?? ''} loading="lazy" />
+        </figure>
+      )
+    }
+    <div class="prose">
+      <Content />
+      {
+        beitrag.data.button && (
+          <p>
+            <a class="btn btn--primary" href={zielAufloesen(beitrag.data.button.ziel)}>
+              {beitrag.data.button.text}
+              <Icon name="arrow-right" size={18} />
+            </a>
+          </p>
+        )
+      }
+      <p><a href={url('/aktuelles/')}>← Alle Meldungen</a></p>
+    </div>
   </div>
 </PageLayout>
+
+<style>
+  .meldung__bild {
+    margin: 0 0 2rem;
+  }
+  .meldung__bild img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+  @media (min-width: 900px) {
+    .meldung--bild {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+</style>

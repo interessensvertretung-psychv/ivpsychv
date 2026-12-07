@@ -37,15 +37,12 @@ In `src/config/organisation.ts`:
    - In `satzung.md`, `vorstand.md` oder `mitgliedschaft.md` im oberen Bereich `sichtbar: true` setzen.
    - Sie erscheinen dann automatisch im Menü unter „Organisation“ und auf der Organisations-Übersichtsseite!
 
-### 3. Startseite (Karussell) bearbeiten
-Die einzelnen Fenster des Karussells liegen in `src/content/startseite/`:
+### 3. Startseite bearbeiten
+Die Startseite besteht aus bildschirmfüllenden Abschnitten, die beim Scrollen einrasten. Jede Datei in `src/content/startseite/` ist ein Abschnitt; die Reihenfolge bestimmt das Feld `reihenfolge`:
 - `01-gemeinsam.md`
 - `02-was-wir-erreichen-wollen.md`
-- `03-du-entscheidest.md`
-- `04-im-hintergrund.md`
-- `05-persoenliche-erfahrungen.md`
-- `06-wie-wir-zusammenarbeiten.md`
-- `07-mach-mit.md`
+- `03-discord.md`
+- `04-wie-wir-zusammenarbeiten.md`
 
 Du kannst die Texte oder Überschriften dort direkt mit jedem Texteditor bearbeiten.
 
@@ -53,7 +50,6 @@ Du kannst die Texte oder Überschriften dort direkt mit jedem Texteditor bearbei
 Liegen unter `src/content/seiten/`:
 - `ueber-uns.md`
 - `ziele.md`
-- `leitlinien.md`
 - `mitmachen.md`
 - `kontakt.md`
 - `hilfe-in-krisen.md`

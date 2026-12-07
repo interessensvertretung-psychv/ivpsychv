@@ -43,22 +43,31 @@ const unterseiten = (await getCollection('organisation'))
     padding: 0;
     margin: 2.5rem 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
+    gap: 0;
+  }
+  /* Einträge liegen als ein durchgehendes grünes Band untereinander, getrennt durch feine Linien */
+  .org-grid li + li .org-card {
+    border-top: 1px solid var(--linie);
   }
   .org-card {
     display: block;
     height: 100%;
     color: var(--text);
     text-decoration: none;
-    transition:
-      border-color 250ms var(--ease),
-      transform 250ms var(--ease);
   }
   .org-card:hover {
-    border-color: var(--linie-rose);
-    transform: translateY(-3px);
     color: var(--text);
+  }
+  .org-card:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .org-card :global(.icon) {
+    transition: transform 250ms var(--ease);
+  }
+  .org-card:hover :global(.icon) {
+    transform: translateX(3px);
   }
   .org-card h2 {
     font-size: 1.35rem;

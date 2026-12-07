@@ -10,7 +10,7 @@ import { z } from 'astro/zod';
  * einen verständlichen Fehler.
  */
 
-/** Startseiten-Karussell: eine Datei = ein Fenster */
+/** Startseite: eine Datei = ein bildschirmfüllender Abschnitt */
 const startseite = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/startseite' }),
   schema: z.object({
@@ -28,7 +28,7 @@ const startseite = defineCollection({
     werte: z
       .array(z.object({ text: z.string(), icon: z.string() }))
       .optional(),
-    /** Optionaler Button. ziel "kontakt-email" = E-Mail aus der Konfiguration */
+    /** Optionaler Button. ziel "kontakt-email" = E-Mail, "discord" = Discord-Einladung aus der Konfiguration */
     button: z.object({ text: z.string(), ziel: z.string() }).optional(),
     /** Optionaler zweiter, dezenter Link */
     link: z.object({ text: z.string(), ziel: z.string() }).optional(),
@@ -68,6 +68,12 @@ const aktuelles = defineCollection({
     datum: z.coerce.date(),
     zusammenfassung: z.string(),
     entwurf: z.boolean().default(false),
+    /** Optionales Bild (Pfad relativ zu /public, z. B. "/aktuelles/anzeige.jpg") */
+    bild: z.string().optional(),
+    /** Bildbeschreibung für Screenreader – bei Grafiken mit Text den Text wiedergeben */
+    bild_alt: z.string().optional(),
+    /** Optionaler Button unter der Meldung. ziel "discord" / "kontakt-email" oder ein Link */
+    button: z.object({ text: z.string(), ziel: z.string() }).optional(),
   }),
 });
 

@@ -17,7 +17,7 @@
      mit genau zwei Stufen; schleifengruen ist nur Akzent.
      Keine weiteren Grüntöne und keine halbtransparenten Grüns verwenden. */
   --waldgruen-tief: #243325; /* Overlay hinter dem Menü */
-  --waldgruen: #304331; /* Logo-Ring – Boxen, Karussell, Footer */
+  --waldgruen: #304331; /* Logo-Ring – grüne Bänder, Startseiten-Abschnitte, Footer */
   --waldgruen-hell: #3b523c; /* Flächen innerhalb von Boxen, Logo-Schein */
   --schleifengruen: #72a476; /* Logo-Schleife */
   --rose: #f1c6c7; /* Logo-Kreis – Schrift in Boxen */
@@ -61,8 +61,9 @@
   --dur: 420ms;
 }
 
-/* Boxen: Waldgrün, Fließtext in Papier, Titel in Rosé. Schaltet die Rollen für alles darin um. */
+/* Grüne Flächen: Waldgrün, Fließtext in Papier, Titel in Rosé. Schaltet die Rollen für alles darin um. */
 .box-dunkel,
+.band,
 .card,
 .prose blockquote,
 .placeholder-note {
@@ -324,11 +325,8 @@ main {
   color: var(--icon);
 }
 .prose blockquote {
-  margin: 1.6em 0;
-  padding: 1.1em 1.4em;
-  border-left: 4px solid var(--akzent);
-  background: var(--flaeche);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 2.5rem 0;
+  padding: clamp(1.75rem, 5vw, 3rem) 0;
   font-family: var(--font-heading);
   font-size: 1.15em;
   line-height: 1.45;
@@ -371,12 +369,26 @@ main {
   font-size: var(--fs-small);
 }
 
-/* Karten */
-.card {
+/* Grüne Bänder über die volle Bildschirmbreite (statt Kästen).
+   Der Inhalt bleibt in der Textspalte; nur der grüne Hintergrund
+   reicht bis an beide Bildschirmränder. */
+.band,
+.card,
+.prose blockquote {
   background: var(--flaeche);
-  border: 1px solid var(--linie);
-  border-radius: var(--radius);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 0 0 100vmax var(--flaeche);
+  clip-path: inset(0 -100vmax);
+  border: 0;
+  border-radius: 0;
+}
+.band,
+.card {
+  padding: clamp(2rem, 5vw, 3.25rem) 0;
+}
+/* Fokusring nach innen, damit er am Bandrand nicht abgeschnitten wird */
+.band:focus-visible,
+.card:focus-visible {
+  outline-offset: -4px;
 }
 
 /* Seitenübergänge (native, ohne JavaScript) */

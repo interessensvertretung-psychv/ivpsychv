@@ -1,0 +1,388 @@
+---
+/**
+ * Startseite: ein Abschnitt pro Datei in src/content/startseite/.
+ * Jeder Abschnitt füllt den Bildschirm, abwechselnd grün und hell;
+ * beim Scrollen rastet die Seite
+ * auf dem nächsten Abschnitt ein (CSS scroll-snap, kein JavaScript nötig).
+ */
+import { getCollection, render } from 'astro:content';
+import Icon from './Icon.astro';
+import { url, zielAufloesen } from '../lib/utils';
+
+const eintraege = (await getCollection('startseite'))
+  .filter((s) => s.data.sichtbar)
+  .sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+
+const abschnitte = await Promise.all(
+  eintraege.map(async (e) => ({ ...e.data, id: e.id, Content: (await render(e)).Content })),
+);
+const anzahl = abschnitte.length;
+const nr = (i: number) => String(i + 1).padStart(2, '0');
+/** Erste Überschrift in Zeilen (nach Satzende) aufteilen */
+const zeilen = (t: string) => t.split(/(?<=[.!?])\s+/);
+---
+
+<div class="abschnitte">
+  {
+    abschnitte.map((s, i) => (
+      <section
+        class:list={['abschnitt', { 'box-dunkel': i % 2 === 0, 'abschnitt--hell': i % 2 === 1, 'abschnitt--hero': i === 0, 'abschnitt--bild': !!s.bild }]}
+        id={s.anker}
+        aria-labelledby={`titel-${s.anker}`}
+      >
+        <div class="abschnitt__inner">
+          <div class="abschnitt__body">
+            {i === 0 && (
+              <img class="abschnitt__logo" src={url('/logo-512.png')} alt="" width="512" height="512" fetchpriority="high" />
+            )}
+
+            <p class="abschnitt__nr" aria-hidden="true">
+              <span>{nr(i)}</span> / {String(anzahl).padStart(2, '0')}
+            </p>
+
+            {i === 0 ? (
+              <h1 class="abschnitt__titel abschnitt__titel--hero" id={`titel-${s.anker}`}>
+                {zeilen(s.titel).map((z, n) => (
+                  <span class="abschnitt__zeile" style={`--n:${n}`}>
+                    {z}
+                  </span>
+                ))}
+              </h1>
+            ) : (
+              <h2 class:list={['abschnitt__titel', { 'abschnitt__titel--cont': s.fortsetzung }]} id={`titel-${s.anker}`}>
+                {s.titel}
+              </h2>
+            )}
+
+            <div class="abschnitt__text prose">
+              <s.Content />
+            </div>
+
+            {s.werte && (
+              <ul class="abschnitt__werte">
+                {s.werte.map((w) => (
+                  <li>
+                    <span class="abschnitt__werte-icon">
+                      <Icon name={w.icon} size={22} />
+                    </span>
+                    {w.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {(s.button || s.link) && (
+              <div class="abschnitt__actions">
+                {s.button && (
+                  <a class="btn btn--primary" href={zielAufloesen(s.button.ziel)}>
+                    {s.button.ziel === 'kontakt-email' && <Icon name="mail" size={20} />}
+                    {s.button.text}
+                  </a>
+                )}
+                {s.link && (
+                  <a class="btn btn--ghost" href={zielAufloesen(s.link.ziel)}>
+                    {s.link.text}
+                    <Icon name="arrow-right" size={18} />
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+
+          {s.bild && (
+            <figure class="abschnitt__figure">
+              <img src={url(s.bild)} alt={s.bild_alt ?? ''} loading="lazy" />
+            </figure>
+          )}
+        </div>
+
+        {i < anzahl - 1 && (
+          <a class="abschnitt__weiter" href={`#${abschnitte[i + 1].anker}`} aria-label={`Weiter zu: ${abschnitte[i + 1].titel}`}>
+            <Icon name="chevron-down" size={28} />
+          </a>
+        )}
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  /* Einrasten beim Scrollen – nur auf der Startseite */
+  :global(html:has(body.is-home)) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--header-h);
+  }
+  :global(body.is-home .site-footer) {
+    scroll-snap-align: end;
+  }
+
+  .abschnitt {
+    position: relative;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+    background: var(--flaeche);
+    padding: clamp(2.5rem, 7vh, 5rem) var(--page-pad) clamp(4.5rem, 10vh, 6rem);
+  }
+
+  .abschnitt__inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .abschnitt__body {
+    max-width: 62ch;
+  }
+
+  .abschnitt__nr {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-leise);
+  }
+  .abschnitt__nr span {
+    color: var(--akzent);
+  }
+
+  .abschnitt__titel {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.9rem);
+    margin-bottom: 0.7em;
+  }
+  .abschnitt__titel--cont {
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    font-weight: 500;
+  }
+  .abschnitt__titel--cont::before {
+    content: '… ';
+  }
+
+  .abschnitt__text {
+    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3rem);
+    line-height: 1.65;
+  }
+  .abschnitt__text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  /* Zitate auf der Startseite: Linie links statt eigenem Band */
+  .abschnitt__text :global(blockquote) {
+    margin: 1.6em 0 0;
+    padding: 0.2em 0 0.2em 1.25em;
+    border-left: 4px solid var(--akzent);
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    /* Farben des umgebenden Abschnitts übernehmen (grün oder hell) */
+    --text: inherit;
+    --akzent: inherit;
+    --ueberschrift: inherit;
+    --icon: inherit;
+    --linie: inherit;
+    color: var(--text);
+  }
+
+  /* ---------- Startabschnitt ---------- */
+  .abschnitt--hero .abschnitt__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+  .abschnitt--hero .abschnitt__body {
+    display: contents;
+  }
+  .abschnitt--hero .abschnitt__logo {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: min(100%, 360px);
+    height: auto;
+    justify-self: center;
+    filter: drop-shadow(0 0 4px var(--waldgruen-hell)) drop-shadow(0 0 36px var(--waldgruen-hell));
+    animation:
+      logo-in 900ms var(--ease) 200ms both,
+      float 7s ease-in-out 1.2s infinite;
+  }
+  .abschnitt--hero .abschnitt__nr,
+  .abschnitt--hero .abschnitt__titel,
+  .abschnitt--hero .abschnitt__text {
+    grid-column: 1;
+  }
+  .abschnitt--hero .abschnitt__nr {
+    align-self: end;
+    margin: 0;
+  }
+  .abschnitt--hero .abschnitt__text {
+    align-self: start;
+    max-width: 52ch;
+  }
+  .abschnitt__titel--hero {
+    font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.1rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .abschnitt__zeile {
+    display: block;
+    width: fit-content;
+    animation: line-in 800ms var(--ease) both;
+    animation-delay: calc(120ms + var(--n) * 140ms);
+  }
+
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.85) rotate(-12deg);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px) rotate(2deg);
+    }
+  }
+
+  /* ---------- Werte ---------- */
+  .abschnitt__werte {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+  .abschnitt__werte li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .abschnitt__werte-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--linie-rose);
+    color: var(--icon);
+  }
+
+  .abschnitt__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+  }
+
+  /* ---------- Optionales Bild ---------- */
+  .abschnitt--bild .abschnitt__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+  .abschnitt__figure {
+    margin: 0;
+  }
+  .abschnitt__figure img {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ---------- Weiter-Pfeil ---------- */
+  .abschnitt__weiter {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1rem, 3vh, 1.75rem);
+    translate: -50% 0;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid var(--linie-rose);
+    color: var(--akzent);
+    animation: nudge 2.4s ease-in-out 1.5s infinite;
+    transition:
+      background-color 250ms var(--ease),
+      border-color 250ms var(--ease);
+  }
+  .abschnitt__weiter:hover {
+    background: var(--flaeche-erhoeht);
+    border-color: var(--akzent);
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateY(6px);
+    }
+  }
+
+  /* Inhalt blendet beim Hereinscrollen sanft ein (moderne Browser) */
+  @supports (animation-timeline: view()) {
+    .abschnitt:not(.abschnitt--hero) .abschnitt__inner {
+      animation: einblenden linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes einblenden {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+    }
+  }
+
+  /* ---------- Tablet & Mobil ---------- */
+  @media (max-width: 960px) {
+    .abschnitt--hero .abschnitt__inner,
+    .abschnitt--bild .abschnitt__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .abschnitt--hero .abschnitt__body {
+      display: block;
+    }
+    .abschnitt--hero .abschnitt__logo {
+      width: clamp(96px, 24vw, 160px);
+      margin: 0 0 1.25rem;
+      animation: logo-in 900ms var(--ease) 200ms both;
+    }
+    .abschnitt--hero .abschnitt__titel {
+      margin-bottom: 0.9em;
+    }
+    .abschnitt--hero .abschnitt__nr {
+      margin-bottom: 0.9rem;
+    }
+    .abschnitt__figure {
+      order: -1;
+    }
+    .abschnitt__figure img {
+      max-height: 32vh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .abschnitt__inner,
+    .abschnitt__zeile,
+    .abschnitt__logo,
+    .abschnitt__weiter {
+      animation: none !important;
+    }
+  }
+</style>

@@ -19,6 +19,7 @@ export const kontaktMailto = () => `mailto:${ohneKlammern(organisation.kontakt.e
 /** Spezialziele in Buttons auflösen */
 export function zielAufloesen(ziel: string): string {
   if (ziel === 'kontakt-email') return kontaktMailto();
+  if (ziel === 'discord') return organisation.kontakt.discordServer;
   return url(ziel);
 }
 
