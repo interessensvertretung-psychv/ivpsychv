@@ -35,7 +35,7 @@ export const organisation = {
   kontakt: {
     email: 'kontakt@interessensvertretung-psychv.de',
     /** Discord-Server-Einladungslink zur Community */
-    discordServer: 'https://discord.gg/WC7TFShY7m',
+    discordServer: 'https://discord.gg/tGGANA7hXz',
   },
 
   /**

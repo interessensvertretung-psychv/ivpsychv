@@ -21,7 +21,7 @@ Wir organisieren uns und tauschen uns über **Discord** aus. Discord ist eine Ch
 Klicke auf den folgenden Link, um direkt unserem Discord-Server beizutreten:
 
 <p>
-  <a class="btn btn--primary" href="https://discord.gg/WC7TFShY7m" target="_blank" rel="noopener noreferrer">
+  <a class="btn btn--primary" href="https://discord.gg/tGGANA7hXz" target="_blank" rel="noopener noreferrer">
     👉 Direkt zum Discord-Server beitreten
   </a>
 </p>
