@@ -88,6 +88,23 @@ const hatPlatzhalter =
           <p>
             <strong>{organisation.verein.name}</strong>
             <br />
+            <em>({organisation.verein.rechtsformText})</em>
+            {organisation.verein.sitz && (
+              <>
+                <br />
+                Sitz: {organisation.verein.sitz}
+              </>
+            )}
+            <br />
+            <br />
+            <strong>Postanschrift:</strong>
+            <br />
+            {organisation.verein.zusatz && (
+              <>
+                {organisation.verein.zusatz}
+                <br />
+              </>
+            )}
             {organisation.verein.strasse}
             <br />
             {organisation.verein.ort}
@@ -97,15 +114,17 @@ const hatPlatzhalter =
             <br />
             {organisation.verein.vertretungsberechtigt.join(', ')}
           </p>
-          <p>
-            <strong>Registereintrag:</strong>
-            <br />
-            Eingetragen im Vereinsregister.
-            <br />
-            Registergericht: {organisation.verein.registergericht}
-            <br />
-            Registernummer: {organisation.verein.registernummer}
-          </p>
+          {organisation.verein.registergericht && (
+            <p>
+              <strong>Registereintrag:</strong>
+              <br />
+              Eingetragen im Vereinsregister.
+              <br />
+              Registergericht: {organisation.verein.registergericht}
+              <br />
+              Registernummer: {organisation.verein.registernummer}
+            </p>
+          )}
 
           <h2>Kontakt</h2>
           <p>
@@ -115,8 +134,14 @@ const hatPlatzhalter =
 
           <h2>Redaktionell verantwortlich gemäß § 18 Abs. 2 MStV</h2>
           <p>
-            {organisation.verein.vertretungsberechtigt[0]}
+            {organisation.verantwortlich.name}
             <br />
+            {organisation.verein.zusatz && (
+              <>
+                {organisation.verein.zusatz}
+                <br />
+              </>
+            )}
             {organisation.verein.strasse}
             <br />
             {organisation.verein.ort}

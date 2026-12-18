@@ -6,10 +6,10 @@ import { url, ohneKlammern } from '../lib/utils';
 const istGitHub = organisation.hosting === 'github-pages';
 const istVerein = organisation.rechtsform === 'verein';
 const verantwortlicherName = istVerein
-  ? organisation.verein.name
+  ? `${organisation.verein.name} (${organisation.verein.rechtsformText}), vertreten durch den Vorstand: ${organisation.verein.vertretungsberechtigt.join(', ')}`
   : organisation.verantwortlich.name;
 const verantwortlicheAnschrift = istVerein
-  ? `${organisation.verein.strasse}, ${organisation.verein.ort}`
+  ? [organisation.verein.zusatz, organisation.verein.strasse, organisation.verein.ort].filter(Boolean).join(', ')
   : [organisation.verantwortlich.zusatz, organisation.verantwortlich.strasse, organisation.verantwortlich.ort]
       .filter(Boolean)
       .join(', ');

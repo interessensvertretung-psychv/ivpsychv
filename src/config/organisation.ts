@@ -24,12 +24,12 @@ export const organisation = {
 
   /**
    * Rechtsform:
-   *  - 'initiative' = loser Zusammenschluss ohne Rechtsform (aktuell)
-   *  - 'verein'     = nach Gründung eines (eingetragenen) Vereins
+   *  - 'initiative' = loser Zusammenschluss ohne Rechtsform
+   *  - 'verein'     = Verein (aktuell: nicht eingetragener Verein, n.e.V.)
    * Beim Umstellen auf 'verein' passen sich Impressum,
    * Datenschutz und der Menüpunkt „Organisation“ automatisch an.
    */
-  rechtsform: 'initiative' as Rechtsform,
+  rechtsform: 'verein' as Rechtsform,
 
   /** Kontakt */
   kontakt: {
@@ -39,11 +39,12 @@ export const organisation = {
   },
 
   /**
-   * Verantwortliche Person(en) für Impressum & Datenschutz,
-   * solange KEIN Verein besteht (natürliche Person nötig).
+   * Verantwortliche Person (natürliche Person). Ohne Verein: Anbieterin
+   * im Impressum und Verantwortliche im Datenschutz. Mit Verein:
+   * redaktionell Verantwortliche nach § 18 Abs. 2 MStV.
    */
   verantwortlich: {
-    name: 'Marie Bellet',
+    name: 'Dr. Marie Bellet',
     /** optionale Zusatzzeile über der Straße, z. B. c/o-Angabe – leer lassen = wird nicht angezeigt */
     zusatz: 'c/o Praxis für Psychotherapie Susanne Laszczyk',
     strasse: 'Kaiser-Friedrich-Str. 40a',
@@ -52,14 +53,22 @@ export const organisation = {
     telefon: '', // optional, z. B. '[+49 ...]' – leer lassen = wird nicht angezeigt
   },
 
-  /** Angaben NACH einer Vereinsgründung (rechtsform: 'verein') */
+  /** Angaben zum Verein (rechtsform: 'verein') */
   verein: {
-    name: '[Name des Vereins e. V.]',
-    strasse: '[Straße Hausnummer]',
-    ort: '[PLZ Ort]',
-    vertretungsberechtigt: ['[Vorname Nachname (Vorsitz)]', '[Vorname Nachname (stellv. Vorsitz)]'],
-    registergericht: '[Amtsgericht Ort]',
-    registernummer: '[VR 12345]',
+    name: 'Interessensvertretung Psychosoziale Versorgung',
+    /** Rechtsform, wie sie im Impressum steht */
+    rechtsformText: 'nicht eingetragener Verein (n.e.V.)',
+    /** Sitz laut Satzung (§ 1 Abs. 3) – leer = wird nicht angezeigt */
+    sitz: 'Tübingen',
+    /** optionale Zusatzzeile über der Straße, z. B. c/o-Angabe */
+    zusatz: 'c/o Praxis für Psychotherapie Susanne Laszczyk',
+    strasse: 'Kaiser-Friedrich-Str. 40a',
+    ort: '75172 Pforzheim',
+    /** Vertretungsberechtigte Vorstandsmitglieder laut Satzung */
+    vertretungsberechtigt: ['Dr. Marie Bellet', 'Ute Bernhart'],
+    /** Nur bei eingetragenem Verein (e. V.) ausfüllen – leer = kein Registereintrag */
+    registergericht: '',
+    registernummer: '',
   },
 
   /**
@@ -90,7 +99,7 @@ export const organisation = {
   },
 
   /** Stand der Rechtstexte */
-  standRechtstexte: 'Oktober 2026',
+  standRechtstexte: 'Dezember 2026',
 };
 
 /* ------------------------------------------------------------

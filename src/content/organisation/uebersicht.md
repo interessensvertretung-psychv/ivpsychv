@@ -1,16 +1,19 @@
 ---
 titel: "Wie wir organisiert sind"
-beschreibung: "Transparenz über unsere Strukturen – heute als Initiative, vielleicht bald als Verein."
+beschreibung: "Transparenz über unsere Strukturen – als nicht eingetragener Verein."
 reihenfolge: 0
 sichtbar: true
 ---
 
-Die Interessensvertretung Psychosoziale Versorgung ist derzeit ein **freier Zusammenschluss ohne eigene Rechtsform**. Wir sind (noch) kein eingetragener Verein.
+Mit dem Beschluss unserer Satzung haben wir einen **nicht eingetragenen Verein (n.e.V.)** gegründet. Das war ein wichtiger organisatorischer Schritt für uns: Aus einem losen Zusammenschluss ist eine feste Gemeinschaft mit klaren Regeln geworden, die gemeinsam Verantwortung trägt und nach außen mit einer Stimme sprechen kann.
 
 ## Wie wir Entscheidungen treffen
 
-Die Kommunikation findet vorrangig über Discord und in Video-Meetings statt. Hier treffen wir gemeinsam und demokratisch die Entscheidungen, die die Initiative betreffen.
+Die Kommunikation findet vorrangig über Discord und in Video-Meetings statt. Hier treffen wir gemeinsam und demokratisch die Entscheidungen, die den Verein betreffen.
 
-## Ausblick
+## Unser Vorstand
 
-Wenn mehr Menschen mitwirken, möchten wir einen Verein gründen. Satzung, Vorstand und Informationen zur Mitgliedschaft werden dann hier veröffentlicht.
+Unserem dreiköpfigen Vorstand gehören unter anderem an:
+
+- Dr. Marie Bellet
+- Ute Bernhart
