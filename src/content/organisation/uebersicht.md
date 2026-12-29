@@ -13,11 +13,13 @@ Die Kommunikation findet vorrangig über Discord und in Video-Meetings statt. Hi
 
 ## Mitglied werden
 
-Du möchtest bei uns Mitglied werden? Dafür genügt eine kurze Nachricht mit deinem Namen, zum Beispiel [per E-Mail](mailto:kontakt@interessensvertretung-psychv.de). Angaben zu Diagnosen oder deiner Krankheitsgeschichte sind dafür nicht nötig – bitte erwähne sie in deiner Nachricht nicht.
+Mitglied werden können alle Menschen ab 18 Jahren, die selbst von psychischen Erkrankungen betroffen sind oder waren oder als Angehörige betroffen sind und unsere Ziele unterstützen. Es werden keine Mitgliedsbeiträge erhoben. Für alle anderen, die unsere Ziele unterstützen, bereiten wir eine Fördermitgliedschaft vor. Alles Weitere regelt unsere [Satzung](/organisation/satzung/).
 
-Du kannst uns auch auf unserem [Discord-Server](/mitmachen/#discord) erreichen, dir unsere Arbeit erst einmal in Ruhe ansehen und uns dann direkt anschreiben.
+<p>
+  <a class="btn btn--primary" href="/mitglied-werden/">Jetzt Mitglied werden</a>
+</p>
 
-Mitglied werden können alle Menschen ab 18 Jahren, die selbst von psychischen Erkrankungen betroffen sind oder waren oder als Angehörige betroffen sind und unsere Ziele unterstützen. Es werden keine Mitgliedsbeiträge erhoben. Alles Weitere regelt unsere [Satzung](/organisation/satzung/).
+Angaben zu Diagnosen oder deiner Krankheitsgeschichte brauchen wir nicht. Bitte erwähne sie nicht.
 
 ## Unser Vorstand
 

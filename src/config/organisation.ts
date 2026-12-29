@@ -38,6 +38,30 @@ export const organisation = {
     discordServer: 'https://discord.gg/tGGANA7hXz',
   },
 
+  /** Seite „Mitglied werden“: Empfängeradresse und verlinkte Dokumente (Dateien in public/dokumente/) */
+  mitgliedschaft: {
+    /**
+     * Auswahl „Ordentliches Mitglied“ / „Fördermitglied“ im Formular.
+     */
+    foerdermitgliedschaft: true as boolean,
+    /**
+     * true = Hinweis, dass die Fördermitgliedschaft noch beschlossen werden muss.
+     * Nach dem Beschluss (Abstimmung 14.–20. Januar 2027) auf false stellen, die neue
+     * Satzung in public/dokumente/ ablegen, unten den Stand anpassen und den Satz zur
+     * Fördermitgliedschaft in src/content/organisation/uebersicht.md aktualisieren.
+     */
+    foerdermitgliedschaftGeplant: true as boolean,
+    email: 'mitglied@interessensvertretung-psychv.de',
+    satzung: {
+      datei: '/dokumente/satzung-interessensvertretung-psychv.pdf',
+      stand: 'vom 7. Dezember 2026',
+    },
+    gruppenregeln: {
+      datei: '/dokumente/gruppenregeln-interessensvertretung-psychv.pdf',
+      stand: 'Stand 25. Oktober 2026',
+    },
+  },
+
   /**
    * Verantwortliche Person (natürliche Person). Ohne Verein: Anbieterin
    * im Impressum und Verantwortliche im Datenschutz. Mit Verein:
@@ -131,6 +155,7 @@ export const menu: MenuItem[] = [
     pfad: '/mitmachen/',
     sichtbar: true,
     unterpunkte: [
+      { titel: 'Mitglied werden', pfad: '/mitglied-werden/' },
       { titel: 'Discord-Server (Austausch)', pfad: '/mitmachen/#discord' },
     ],
   },

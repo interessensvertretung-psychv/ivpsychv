@@ -1,0 +1,533 @@
+---
+/**
+ * Mitglied werden: Das Formular verschickt selbst nichts und speichert nichts.
+ * Es baut im Browser eine fertige E-Mail (mailto) bzw. einen Text zum Kopieren.
+ * E-Mail-Adresse und Stand der Dokumente: src/config/organisation.ts
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
+import { organisation } from '../config/organisation';
+import { url } from '../lib/utils';
+
+const { email, satzung, gruppenregeln, foerdermitgliedschaft: foerder, foerdermitgliedschaftGeplant: geplant } = organisation.mitgliedschaft;
+const [mailName, mailDomain] = email.split('@');
+const datenschutz = '/datenschutz/#mitgliedschaft';
+
+const betreff = 'Ich möchte Mitglied werden';
+const gruss = (art: string) => `Hallo,\n\nich möchte ${art} der ${organisation.name} werden.`;
+/** Auswahl am Anfang des Formulars; ohne Fördermitgliedschaft gibt es nur eine Art */
+const arten = {
+  ordentlich: gruss(foerder ? 'ordentliches Mitglied' : 'Mitglied'),
+  foerder: geplant
+    ? `Hallo,\n\nich möchte Fördermitglied der ${organisation.name} werden, sobald die Fördermitgliedschaft beschlossen ist.`
+    : gruss('Fördermitglied'),
+};
+
+/** „mail“ = Wortlaut, der in der E-Mail steht */
+const bestaetigungen = [
+  {
+    id: 'alter',
+    mail: 'Ich bin mindestens 18 Jahre alt.',
+  },
+  {
+    id: 'personenkreis',
+    mail: 'Ich bin selbst betroffen oder angehörig im Sinne von § 2 der Satzung und unterstütze die Ziele des Vereins.',
+    mailFoerder: 'Ich unterstütze die Ziele des Vereins.',
+  },
+  {
+    id: 'regeln',
+    mail: `Ich habe die Satzung (${satzung.stand}) und die Gruppenregeln (${gruppenregeln.stand}) gelesen und erkenne sie an.`,
+  },
+  {
+    id: 'einwilligung',
+    mail: 'Ich habe die Datenschutzhinweise gelesen. Ich willige ausdrücklich ein, dass der Verein meinen Namen, meine Kontaktdaten und, falls angegeben, meinen Discord-Nutzernamen zur Mitgliederverwaltung verarbeitet, auch soweit meine Mitgliedschaft Rückschlüsse auf meine Gesundheit zulässt. Das kann ich jederzeit für die Zukunft widerrufen.',
+  },
+];
+const saetze = {
+  ordentlich: bestaetigungen.map((b) => b.mail),
+  foerder: bestaetigungen.map((b) => b.mailFoerder ?? b.mail),
+};
+const daten = JSON.stringify({ email, betreff, arten, saetze });
+const textOhneJs = (art: 'ordentlich' | 'foerder') =>
+  `${arten[art]}\n\nVor- und Nachname: \n\n${saetze[art].map((s) => `- ${s}`).join('\n')}`;
+---
+
+<PageLayout
+  titel="Mitglied werden"
+  beschreibung={foerder ? "Art der Mitgliedschaft wählen, Namen eintragen, vier Punkte bestätigen, E-Mail abschicken. Die Mitgliedschaft ist kostenlos und du kannst jederzeit austreten." : "Namen eintragen, vier Punkte bestätigen, E-Mail abschicken. Die Mitgliedschaft ist kostenlos und du kannst jederzeit austreten."}
+>
+  <form class="antrag" id="antrag" novalidate data-antrag={daten}>
+    {
+      foerder && (
+        <fieldset class="wahl">
+          <legend>Wie möchtest du Mitglied werden?</legend>
+          <label class="karte">
+            <input type="radio" name="art" value="ordentlich" autocomplete="off" />
+            <span>
+              <strong>Ordentliches Mitglied</strong>
+              <span class="karte__fuer">Für Menschen mit psychischen Erkrankungen und Angehörige</span>
+              Du kannst mitreden, mitarbeiten und <b>mit abstimmen</b>. Welche der beiden Gruppen auf dich zutrifft,
+              fragen wir nicht.
+            </span>
+          </label>
+          <label class="karte">
+            <input type="radio" name="art" value="foerder" autocomplete="off" />
+            <span>
+              <strong>Fördermitglied</strong>
+              <span class="karte__fuer">Für alle, die unsere Ziele unterstützen</span>
+              Du kannst mitreden und mitarbeiten, aber <b>nicht mit abstimmen</b>. Ob du selbst betroffen oder angehörig
+              bist, musst du nicht angeben.
+              {geplant && (
+                <span class="karte__hinweis">
+                  Über die Fördermitgliedschaft stimmen unsere Mitglieder bis 20. Januar 2027 ab. Du kannst uns deine
+                  Erklärung schon schicken. Aufnehmen können wir dich, sobald sie beschlossen ist.
+                </span>
+              )}
+            </span>
+          </label>
+          <div class="warum">
+            <p class="warum__titel">Warum unterscheiden wir?</p>
+            <p>
+              Wir haben die Initiative gegründet, um Betroffenen und Angehörigen eine eigene Stimme zu geben. Mit
+              Therapeut*innen und anderen Berufsgruppen möchten wir gern zusammenarbeiten. Ihre berufspolitischen
+              Interessen sollen aber nicht unsere Ausrichtung bestimmen. Deshalb stimmen bei uns Betroffene und
+              Angehörige ab. Wer in einem dieser Berufe arbeitet und selbst betroffen oder angehörig ist, kann
+              ordentliches Mitglied werden.
+            </p>
+          </div>
+        </fieldset>
+      )
+    }
+
+    <div id="angaben" hidden={foerder}>
+    <div class="feld">
+      <label for="name">Dein Vor- und Nachname</label>
+      <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-fehler" required />
+      <p class="fehler" id="name-fehler" hidden>Bitte trage deinen Vor- und Nachnamen ein.</p>
+    </div>
+
+    <div class="feld feld--weitere">
+      <label for="discord">Dein Discord-Nutzername <span class="freiwillig">(freiwillig)</span></label>
+      <input id="discord" name="discord" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="discord-info" />
+      <p class="info" id="discord-info">
+        Nur nötig, wenn du auf unserem Discord-Server bist. So können wir dir die passenden Bereiche freischalten. Du
+        findest ihn in deinem Discord-Profil unter dem Anzeigenamen.
+      </p>
+    </div>
+
+    <fieldset>
+      <legend>Bitte bestätige diese vier Punkte</legend>
+
+      <div class="punkt">
+        <input type="checkbox" id="alter" aria-describedby="alter-fehler" required />
+        <label for="alter">Ich bin mindestens 18 Jahre alt.</label>
+        <p class="fehler" id="alter-fehler" hidden>Bitte bestätige diesen Punkt.</p>
+      </div>
+
+      <div class="punkt">
+        <input type="checkbox" id="personenkreis" aria-describedby="personenkreis-info personenkreis-fehler" required />
+        <label for="personenkreis">
+          <span data-art="ordentlich">
+            Ich bin selbst von einer psychischen Erkrankung betroffen oder angehörig und unterstütze die Ziele des Vereins.
+          </span>
+          <span data-art="foerder" hidden>Ich unterstütze die Ziele des Vereins.</span>
+        </label>
+        <p class="info" id="personenkreis-info">
+          <span data-art="ordentlich">Du musst uns nicht sagen, was davon zutrifft. Bitte nenne keine Diagnosen.</span>
+          <span data-art="foerder" hidden>Mehr müssen wir nicht wissen. Bitte nenne keine Diagnosen.</span>
+        </p>
+        <p class="fehler" id="personenkreis-fehler" hidden>Bitte bestätige diesen Punkt.</p>
+      </div>
+
+      <div class="punkt">
+        <input type="checkbox" id="regeln" aria-describedby="regeln-fehler" required />
+        <label for="regeln">Ich habe die Satzung und die Gruppenregeln gelesen und erkenne sie an.</label>
+        <p class="lesen">
+          <a href={url(satzung.datei)} target="_blank" rel="noopener">Satzung öffnen<span class="visually-hidden"> (PDF, neuer Tab)</span></a>
+          <a href={url(gruppenregeln.datei)} target="_blank" rel="noopener">Gruppenregeln öffnen<span class="visually-hidden"> (PDF, neuer Tab)</span></a>
+        </p>
+        <p class="fehler" id="regeln-fehler" hidden>Bitte bestätige diesen Punkt.</p>
+      </div>
+
+      <div class="punkt">
+        <input type="checkbox" id="einwilligung" aria-describedby="einwilligung-fehler" required />
+        <label for="einwilligung">
+          Ich habe die Datenschutzhinweise gelesen. Ich willige ausdrücklich ein, dass der Verein meinen Namen, meine
+          Kontaktdaten und, falls angegeben, meinen Discord-Nutzernamen zur Mitgliederverwaltung verarbeitet, auch soweit meine Mitgliedschaft Rückschlüsse auf meine
+          Gesundheit zulässt. Das kann ich jederzeit für die Zukunft widerrufen.
+        </label>
+        <p class="lesen">
+          <a href={url(datenschutz)} target="_blank" rel="noopener">Datenschutzhinweise öffnen<span class="visually-hidden"> (neuer Tab)</span></a>
+        </p>
+        <p class="fehler" id="einwilligung-fehler" hidden>Bitte bestätige diesen Punkt.</p>
+      </div>
+    </fieldset>
+
+    <p class="fehler fehler--gesamt" id="fehler-gesamt" role="alert" hidden></p>
+
+    <div class="knoepfe">
+      <button class="btn btn--primary" type="submit"><Icon name="mail" size={20} /> E-Mail erstellen</button>
+      <button class="btn btn--ghost" type="button" id="text-zeigen">Lieber Text kopieren</button>
+    </div>
+    <p class="info">Deine Angaben bleiben auf deinem Gerät, bis du die E-Mail selbst abschickst.</p>
+    </div>
+  </form>
+
+  <section class="ergebnis" id="ergebnis" aria-labelledby="ergebnis-titel" hidden>
+    <h2 id="ergebnis-titel" tabindex="-1"></h2>
+    <p id="ergebnis-text"></p>
+
+    <p class="ergebnis__label" id="an-label">1. E-Mail-Adresse</p>
+    <div class="kopierzeile">
+      <span class="adresse">{mailName}@<wbr />{mailDomain}</span>
+      <button class="btn btn--ghost" type="button" data-kopiere="adresse">Adresse kopieren</button>
+    </div>
+
+    <label class="ergebnis__label" for="mailtext">2. Text für deine E-Mail</label>
+    <textarea id="mailtext" rows="14" readonly></textarea>
+    <button class="btn btn--primary" type="button" data-kopiere="text">Text kopieren</button>
+    <p class="info" id="kopiert" role="status"></p>
+  </section>
+
+  <noscript>
+    <style>
+      #antrag { display: none; }
+    </style>
+    <p>
+      Das Formular braucht JavaScript. Du kannst uns stattdessen diesen Text mit deinem Namen an{' '}
+      <a href={`mailto:${email}`}>{email}</a> schicken. Lies vorher bitte die{' '}
+      <a href={url(satzung.datei)}>Satzung</a>, die <a href={url(gruppenregeln.datei)}>Gruppenregeln</a> und die{' '}
+      <a href={url(datenschutz)}>Datenschutzhinweise</a>.
+    </p>
+    {foerder && <p><strong>Als ordentliches Mitglied:</strong></p>}
+    <p style="white-space: pre-line">{textOhneJs('ordentlich')}</p>
+    {foerder && <p><strong>Als Fördermitglied:</strong></p>}
+    {foerder && <p style="white-space: pre-line">{textOhneJs('foerder')}</p>}
+  </noscript>
+
+  <div class="prose">
+    <h2>Wie geht es weiter?</h2>
+    <p>
+      Der Vorstand prüft deine Angaben und antwortet dir per E-Mail. Mit dieser Bestätigung bist du Mitglied{
+        foerder ? '. Ordentliche Mitglieder sind ab dann stimmberechtigt.' : ' und stimmberechtigt.'
+      }
+    </p>
+    <p>
+      Du hast noch Fragen? Schreib uns an{' '}
+      <a href={`mailto:${organisation.kontakt.email}`}>{organisation.kontakt.email}</a>.
+    </p>
+  </div>
+</PageLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#antrag')!;
+  type Art = 'ordentlich' | 'foerder';
+  const { email, betreff, arten, saetze } = JSON.parse(form.dataset.antrag!) as {
+    email: string;
+    betreff: string;
+    arten: Record<Art, string>;
+    saetze: Record<Art, string[]>;
+  };
+  let art: Art = 'ordentlich';
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const name = el<HTMLInputElement>('name');
+  const discord = el<HTMLInputElement>('discord');
+  const haken = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+  const felder = [name, ...haken];
+  const ergebnis = el('ergebnis');
+  const mailtext = el<HTMLTextAreaElement>('mailtext');
+  const kopiert = el('kopiert');
+  const gesamt = el('fehler-gesamt');
+
+  const nameWert = () => name.value.trim().replace(/\s+/g, ' ');
+  const ok = (f: HTMLInputElement) => (f === name ? nameWert().includes(' ') : f.checked);
+
+  function markieren(f: HTMLInputElement) {
+    const gut = ok(f);
+    f.setAttribute('aria-invalid', String(!gut));
+    el(`${f.id}-fehler`).hidden = gut;
+  }
+
+  function pruefen(): boolean {
+    felder.forEach(markieren);
+    const offen = felder.filter((f) => !ok(f));
+    gesamt.hidden = offen.length === 0;
+    gesamt.textContent =
+      offen.length === 1 ? 'Es fehlt noch eine Angabe.' : `Es fehlen noch ${offen.length} Angaben.`;
+    offen[0]?.focus();
+    return offen.length === 0;
+  }
+
+  const text = () =>
+    `${arten[art]}\n\nVor- und Nachname: ${nameWert()}\n${discord.value.trim() ? `Discord-Nutzername: ${discord.value.trim()}\n` : ''}\n${saetze[art].map((s) => `- ${s}`).join('\n')}`;
+
+  function zeigen(titel: string, hinweis: string) {
+    mailtext.value = text();
+    kopiert.textContent = '';
+    el('ergebnis-titel').textContent = titel;
+    el('ergebnis-text').textContent = hinweis;
+    ergebnis.hidden = false;
+    el('ergebnis-titel').focus();
+  }
+
+  // Auswahl der Mitgliedschaft: passende Bedingung zeigen; der Haken dafür muss neu gesetzt werden
+  function artWaehlen(neu: Art) {
+    if (neu !== art) {
+      const k = el<HTMLInputElement>('personenkreis');
+      k.checked = false;
+      k.removeAttribute('aria-invalid');
+      el('personenkreis-fehler').hidden = true;
+    }
+    art = neu;
+    form.querySelectorAll<HTMLElement>('[data-art]').forEach((s) => (s.hidden = s.dataset.art !== art));
+    el('angaben').hidden = false;
+  }
+  form.querySelectorAll<HTMLInputElement>('input[name="art"]').forEach((r) => {
+    r.addEventListener('change', () => artWaehlen(r.value as Art));
+    if (r.checked) artWaehlen(r.value as Art);
+  });
+
+  // Ändert sich etwas, passt der angezeigte Text nicht mehr – also ausblenden
+  form.addEventListener('input', (e) => {
+    const f = e.target as HTMLInputElement;
+    if (f.hasAttribute('aria-invalid')) markieren(f);
+    if (felder.every(ok)) gesamt.hidden = true;
+    ergebnis.hidden = true;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!pruefen()) return;
+    zeigen(
+      'Fast geschafft: Bitte schick die E-Mail noch ab',
+      'Dein E-Mail-Programm sollte sich jetzt mit dem fertigen Text öffnen. Tippe dort auf „Senden“. Es hat sich nichts geöffnet? Dann kopiere Adresse und Text und füge beides selbst in eine E-Mail ein.'
+    );
+    const inhalt = text().replace(/\n/g, '\r\n');
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(inhalt)}`;
+  });
+
+  el('text-zeigen').addEventListener('click', () => {
+    if (!pruefen()) return;
+    zeigen(
+      'Dein Text ist fertig',
+      'Kopiere Adresse und Text, füge beides in eine neue E-Mail ein und schick sie ab.'
+    );
+  });
+
+  ergebnis.querySelectorAll<HTMLButtonElement>('[data-kopiere]').forEach((knopf) =>
+    knopf.addEventListener('click', async () => {
+      const adresse = knopf.dataset.kopiere === 'adresse';
+      try {
+        await navigator.clipboard.writeText(adresse ? email : mailtext.value);
+        kopiert.textContent = adresse ? 'Adresse kopiert.' : 'Text kopiert.';
+      } catch {
+        if (!adresse) {
+          mailtext.focus();
+          mailtext.select();
+        }
+        kopiert.textContent = adresse
+          ? 'Das Kopieren hat nicht geklappt. Bitte markiere die Adresse und kopiere sie selbst.'
+          : 'Das Kopieren hat nicht geklappt. Der Text ist markiert, bitte kopiere ihn selbst.';
+      }
+    })
+  );
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .feld--weitere {
+    margin-top: 1.75rem;
+  }
+  .freiwillig {
+    font-weight: 400;
+  }
+  .feld label,
+  legend,
+  .ergebnis__label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.2em;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+  .feld input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--text-leise);
+    border-radius: var(--radius-sm);
+    background: var(--weiss);
+    color: var(--text);
+    font: inherit;
+  }
+  textarea {
+    font-size: 1rem;
+    line-height: 1.55;
+    resize: vertical;
+    margin-bottom: 1rem;
+  }
+  fieldset.wahl {
+    margin: 0 0 2.25rem;
+  }
+  .warum {
+    margin-top: 1.25rem;
+    padding-left: 1.1rem;
+    border-left: 3px solid var(--linie-rose);
+  }
+  .warum p {
+    margin: 0;
+  }
+  .warum .warum__titel {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1em;
+  }
+  .karte {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    margin-top: 0.75rem;
+    border: 2px solid var(--linie-rose);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .karte:hover {
+    border-color: var(--waldgruen);
+  }
+  .karte:has(input:checked) {
+    border-color: var(--waldgruen);
+    background: var(--rose);
+  }
+  .karte:has(input:focus-visible) {
+    outline: 3px solid var(--akzent);
+    outline-offset: 3px;
+  }
+  .karte input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--waldgruen);
+    outline: none;
+  }
+  .karte strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .karte__fuer {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .karte__hinweis {
+    display: block;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--linie);
+    font-size: var(--fs-small);
+  }
+  fieldset {
+    border: 0;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .punkt {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: 0.9rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--linie);
+  }
+  .punkt input {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0.1rem 0 0;
+    accent-color: var(--waldgruen);
+    cursor: pointer;
+  }
+  .punkt label {
+    cursor: pointer;
+  }
+  .punkt p {
+    grid-column: 2;
+  }
+  .lesen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0.3rem 0 0;
+  }
+  .lesen a {
+    font-weight: 700;
+    padding: 0.5rem 0;
+  }
+  .info {
+    font-size: var(--fs-small);
+    color: var(--text-leise);
+    margin: 0.4rem 0 0;
+  }
+  .fehler {
+    font-weight: 700;
+    color: #96281f;
+    font-size: var(--fs-small);
+    margin: 0.4rem 0 0;
+  }
+  .fehler--gesamt {
+    font-size: 1em;
+    margin-top: 1.5rem;
+  }
+  [aria-invalid='true'] {
+    border-color: #96281f !important;
+    outline: 2px solid #96281f;
+    outline-offset: 1px;
+  }
+  .knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0.75rem;
+  }
+  .ergebnis {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 2px solid var(--waldgruen);
+    border-radius: var(--radius);
+  }
+  .ergebnis h2:focus {
+    outline: none;
+  }
+  .ergebnis__label {
+    margin-top: 1.5rem;
+  }
+  .kopierzeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+  .adresse {
+    font-weight: 700;
+    user-select: all;
+  }
+  @media (max-width: 480px) {
+    .knoepfe .btn,
+    .ergebnis .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Auf dieser Seite verdeckt der schwebende Discord-Button sonst Teile des Formulars */
+  body:has(#antrag) .floating-discord {
+    display: none;
+  }
+</style>
